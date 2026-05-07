@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surface Supply Co. — General Contractor</title>
+<meta name="description" content="Full-service general contractor. Residential & commercial. Flooring, paint, remodels, new construction — all in-house crews, below big-box pricing.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --dark: #1a1640;
+    --primary: #534AB7;
+    --light: #7F77DD;
+    --lighter: #AFA9EC;
+    --lightest: #EEEDFE;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; color: #222; background: #fff; }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  button:hover { opacity: 0.93; }
+  input, textarea { font-family: inherit; outline: none; }
+  input:focus, textarea:focus { border-color: var(--primary) !important; }
+  ::placeholder { color: rgba(255,255,255,0.25); }
+
+  /* NAV */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; transition: all 0.3s; }
+  .nav.scrolled { background: rgba(255,255,255,0.97); border-bottom: 1px solid #eee; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo span { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #fff; transition: color 0.3s; }
+  .nav.scrolled .nav-logo span { color: var(--dark); }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a { color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav.scrolled .nav-links a { color: #666; }
+  .nav-links a:hover { color: #fff; }
+  .nav.scrolled .nav-links a:hover { color: var(--dark); }
+  .nav-cta { background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+
+  /* HERO */
+  .hero { background: var(--dark); padding: 140px 48px 100px; display: flex; justify-content: center; }
+  .hero-inner { max-width: 800px; text-align: center; }
+  .hero-tag { font-size: 13px; font-weight: 600; color: var(--lighter); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 20px; }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 580px; margin: 0 auto 36px; }
+  .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--primary); color: #fff; padding: 16px 36px; border-radius: 8px; font-weight: 700; font-size: 16px; }
+  .btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 16px 36px; border-radius: 8px; font-weight: 600; font-size: 16px; }
+
+  /* TRUST BAR */
+  .trust-bar { border-bottom: 1px solid #eee; }
+  .trust-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+  .trust-item { padding: 32px 20px; border-right: 1px solid #eee; }
+  .trust-item:last-child { border-right: none; }
+  .trust-val { font-size: 28px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+  .trust-label { font-size: 13px; color: #999; font-weight: 500; }
+
+  /* SECTIONS */
+  .section { padding: 80px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 13px; font-weight: 600; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .section-title { font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+  .section-desc { font-size: 16px; color: #888; max-width: 500px; line-height: 1.6; }
+  .section-header { margin-bottom: 48px; }
+
+  /* SERVICES GRID */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #eee; border-radius: 12px; overflow: hidden; }
+  .service-card { background: #fff; padding: 28px 24px; }
+  .service-card h3 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .service-card p { font-size: 14px; color: #999; line-height: 1.5; }
+
+  /* PORTFOLIO */
+  .bg-gray { background: #fafafa; }
+  .portfolio-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  .portfolio-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .p-card { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #eee; }
+  .p-card-img { height: 200px; display: flex; align-items: flex-end; padding: 20px; position: relative; }
+  .p-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%); }
+  .p-tags { position: relative; z-index: 1; display: flex; gap: 6px; flex-wrap: wrap; }
+  .p-tag { background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 600; }
+  .p-card-body { padding: 20px 20px 24px; }
+  .p-card-body h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .p-card-loc { font-size: 12px; color: var(--lighter); font-weight: 600; margin-bottom: 8px; }
+  .p-card-body p { font-size: 13px; color: #888; line-height: 1.5; }
+  .p-card-wide { display: grid; grid-template-columns: 1fr 1fr; }
+  .p-card-wide .p-card-img { min-height: 200px; height: 100%; }
+  .p-card-wide .p-card-body { display: flex; flex-direction: column; justify-content: center; padding: 28px 24px; }
+
+  /* WHY US */
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .why-card { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 32px 28px; }
+  .why-card h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+  .why-card p { font-size: 14px; color: #777; line-height: 1.7; }
+
+  /* PROCESS */
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .process-num { width: 44px; height: 44px; border-radius: 50%; background: var(--lightest); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 16px; }
+  .process-item h3 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .process-item p { font-size: 14px; color: #888; line-height: 1.6; }
+
+  /* QUOTE FORM */
+  .quote-section { background: var(--dark); padding: 80px 48px; }
+  .quote-inner { max-width: 620px; margin: 0 auto; }
+  .quote-header { text-align: center; margin-bottom: 36px; }
+  .quote-header .section-tag { color: var(--lighter); }
+  .quote-header h2 { font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .quote-header p { font-size: 15px; color: rgba(255,255,255,0.5); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); display: block; margin-bottom: 4px; }
+  .form-input { width: 100%; padding: 13px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; box-sizing: border-box; }
+  .form-textarea { width: 100%; padding: 13px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; box-sizing: border-box; resize: vertical; margin-bottom: 16px; }
+  .form-submit { width: 100%; background: var(--primary); color: #fff; padding: 16px; border-radius: 8px; font-weight: 700; font-size: 15px; }
+  .form-success { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 48px 32px; text-align: center; border: 1px solid rgba(255,255,255,0.1); display: none; }
+  .form-success.show { display: block; }
+  .form-success h3 { font-size: 20px; font-weight: 700; color: #fff; margin: 12px 0 6px; }
+  .form-success p { font-size: 14px; color: rgba(255,255,255,0.5); }
+
+  /* FOOTER */
+  .footer { background: #0f0e2a; padding: 48px 48px 32px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.3); max-width: 280px; line-height: 1.5; }
+  .footer-cols { display: flex; gap: 48px; }
+  .footer-col-title { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .footer-col div { font-size: 13px; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+  .footer-badge { margin-top: 10px; font-size: 12px; color: var(--lighter); font-weight: 600; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; font-size: 12px; color: rgba(255,255,255,0.2); }
+
+  @media (max-width: 768px) {
+    .nav { padding: 0 20px; }
+    .nav-links a { display: none; }
+    .hero { padding: 120px 20px 60px; }
+    .section { padding: 60px 20px; }
+    .services-grid, .process-grid { grid-template-columns: 1fr; }
+    .portfolio-top, .portfolio-bottom { grid-template-columns: 1fr; }
+    .p-card-wide { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 32px; }
+    .quote-section { padding: 60px 20px; }
+    .footer { padding: 40px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo">
+    <svg width="32" height="32" viewBox="0 0 200 200"><rect width="200" height="200" rx="28" fill="#1a1640"/><polygon fill="#534AB7" stroke="#7F77DD" stroke-width="1.5" points="36,112 100,80 164,112 100,144"/><polygon fill="#AFA9EC" stroke="#EEEDFE" stroke-width="1.5" points="44,87 100,58 156,87 100,116"/></svg>
+    <span>SURFACE SUPPLY CO.</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#process">Process</a>
+    <button class="nav-cta" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">General Contractor · Residential & Commercial</p>
+    <h1>We build, remodel, and finish every surface in your home or business.</h1>
+    <p>From a single room of flooring to a ground-up build — our in-house crews and vetted trade partners deliver consistent quality at pricing that beats the big box stores.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a Free Quote</button>
+      <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Our Services</button>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar">
+  <div class="trust-grid">
+    <div class="trust-item"><div class="trust-val">500+</div><div class="trust-label">Projects Completed</div></div>
+    <div class="trust-item"><div class="trust-val">100%</div><div class="trust-label">Client Satisfaction</div></div>
+    <div class="trust-item"><div class="trust-val">15–30%</div><div class="trust-label">Below Big Box Pricing</div></div>
+    <div class="trust-item"><div class="trust-val">Vetted</div><div class="trust-label">In-House & Partner Crews</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-tag">Services</p>
+      <h2 class="section-title">Everything your project needs, under one roof.</h2>
+      <p class="section-desc">We started in surfaces and expanded to full general contracting — so whether it's a backsplash or a new build, you get one team managing the entire project.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><h3>Flooring</h3><p>LVP, hardwood, tile, epoxy, carpet, polished concrete</p></div>
+      <div class="service-card"><h3>Painting & Walls</h3><p>Interior, exterior, specialty finishes, accent walls</p></div>
+      <div class="service-card"><h3>Countertops</h3><p>Quartz, granite, marble, butcher block, concrete</p></div>
+      <div class="service-card"><h3>Ceilings & Roofing</h3><p>Texture, coffered, shiplap, shingles, metal roofing</p></div>
+      <div class="service-card"><h3>Exterior</h3><p>Decks, patios, pavers, driveways, fencing, siding</p></div>
+      <div class="service-card"><h3>Kitchen & Bath Remodels</h3><p>Full renovations — cabinets, tile, plumbing, fixtures</p></div>
+      <div class="service-card"><h3>Room Additions & ADUs</h3><p>Permitted additions, garage conversions, ADUs</p></div>
+      <div class="service-card"><h3>Electrical & Plumbing</h3><p>Licensed work for remodels and new construction</p></div>
+      <div class="service-card"><h3>HVAC Systems</h3><p>New installs, replacements, ductwork</p></div>
+      <div class="service-card"><h3>Full Home Renovation</h3><p>Whole-house remodels from studs to finishes</p></div>
+      <div class="service-card"><h3>New Construction</h3><p>Ground-up residential and commercial builds</p></div>
+      <div class="service-card"><h3>Commercial Buildouts</h3><p>Offices, retail, restaurants, warehouses</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section bg-gray" id="portfolio">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-tag">Our Work</p>
+      <h2 class="section-title">Recent Projects</h2>
+      <p class="section-desc">A look at what we've delivered for residential and commercial clients.</p>
+    </div>
+    <div class="portfolio-top">
+      <div class="p-card">
+        <div class="p-card-img" style="background: linear-gradient(135deg, #3C3489, #534AB7, #7F77DD)">
+          <div class="p-tags"><span class="p-tag">Kitchen</span><span class="p-tag">Countertops</span><span class="p-tag">Flooring</span></div>
+        </div>
+        <div class="p-card-body"><h3>Modern Kitchen Remodel</h3><p class="p-card-loc">Oak Ridge Estates</p><p>Quartz countertops, tile backsplash, LVP flooring, full repaint</p></div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-img" style="background: linear-gradient(135deg, #2d5a4e, #3a7a65, #5aaa8e)">
+          <div class="p-tags"><span class="p-tag">Renovation</span><span class="p-tag">Electrical</span><span class="p-tag">HVAC</span></div>
+        </div>
+        <div class="p-card-body"><h3>Full Home Renovation</h3><p class="p-card-loc">Magnolia Lane Residence</p><p>3,200 sq ft gut remodel — new floors, walls, kitchen, bathrooms, HVAC, electrical</p></div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-img" style="background: linear-gradient(135deg, #8a6d3b, #b8942e, #d4b44a)">
+          <div class="p-tags"><span class="p-tag">Commercial</span><span class="p-tag">Epoxy</span><span class="p-tag">Ceilings</span></div>
+        </div>
+        <div class="p-card-body"><h3>Commercial Office Buildout</h3><p class="p-card-loc">Commerce Blvd, Suite 400</p><p>Epoxy flooring, drop ceilings, interior paint, restroom renovation</p></div>
+      </div>
+    </div>
+    <div class="portfolio-bottom">
+      <div class="p-card p-card-wide">
+        <div class="p-card-img" style="background: linear-gradient(135deg, #4a3b6b, #6b5a8e, #9a8abf)">
+          <div class="p-tags"><span class="p-tag">Bathroom</span><span class="p-tag">Tile</span><span class="p-tag">Plumbing</span></div>
+        </div>
+        <div class="p-card-body"><h3>Luxury Bathroom Remodel</h3><p class="p-card-loc">Westside Townhomes</p><p>Marble countertop, walk-in tile shower, heated flooring, custom vanity, new plumbing</p></div>
+      </div>
+      <div class="p-card p-card-wide">
+        <div class="p-card-img" style="background: linear-gradient(135deg, #3b5a6b, #4a7a8e, #6aabb5)">
+          <div class="p-tags"><span class="p-tag">New Build</span><span class="p-tag">ADU</span><span class="p-tag">Full Scope</span></div>
+        </div>
+        <div class="p-card-body"><h3>New ADU Construction</h3><p class="p-card-loc">Riverside Drive</p><p>650 sq ft detached ADU — foundation, framing, electrical, plumbing, HVAC, full finishes</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="why-us">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-tag">Why Us</p>
+      <h2 class="section-title">Built different. Priced better.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><h3>Trusted Crews, Every Job</h3><p>We use a mix of our own in-house teams and long-standing trade partners we've vetted and worked with for years. Every crew — whether ours or a partner's — meets the same quality standards and is managed directly by our project team.</p></div>
+      <div class="why-card"><h3>15–30% Below Big Box</h3><p>Home Depot and Lowe's stack retail markup on top of installation fees. We buy direct from suppliers and manage our own labor — so you get better materials and better pricing without the middleman markup.</p></div>
+      <div class="why-card"><h3>One Point of Contact</h3><p>Your project manager handles everything from quote to walkthrough. No chasing down different trades or coordinating schedules — that's our job.</p></div>
+      <div class="why-card"><h3>Licensed, Bonded, Insured</h3><p>Full general contractor license. Workers compensation. Liability insurance. We pull our own permits and handle inspections so you don't have to.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section bg-gray" id="process">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-tag">Process</p>
+      <h2 class="section-title">How it works</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-item"><div class="process-num">1</div><h3>Tell Us What You Need</h3><p>Call, email, or fill out our quote form. Describe the project in as much or as little detail as you want.</p></div>
+      <div class="process-item"><div class="process-num">2</div><h3>We Scope & Quote</h3><p>We visit the site, measure everything, and deliver a clear quote with material and labor broken out.</p></div>
+      <div class="process-item"><div class="process-num">3</div><h3>Our Team Gets to Work</h3><p>Once approved, we schedule the job, prep the site, and our crews — in-house and trusted trade partners — handle every detail.</p></div>
+      <div class="process-item"><div class="process-num">4</div><h3>Final Walkthrough</h3><p>We walk the finished project with you. Punch list items get handled on the spot. You sign off when it's right.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section class="quote-section" id="quote">
+  <div class="quote-inner">
+    <div class="quote-header">
+      <p class="section-tag" style="color: var(--lighter)">Get Started</p>
+      <h2>Request a Free Quote</h2>
+      <p>Tell us about your project. We respond within 24 hours.</p>
+    </div>
+    <div id="quoteForm">
+      <div class="form-grid">
+        <div><label class="form-label">Name</label><input class="form-input" id="fname" placeholder="Full name"></div>
+        <div><label class="form-label">Phone</label><input class="form-input" id="fphone" placeholder="(713) 555-0000"></div>
+        <div><label class="form-label">Email</label><input class="form-input" id="femail" placeholder="email@example.com"></div>
+        <div><label class="form-label">Project Type</label><input class="form-input" id="fproject" placeholder="e.g. Kitchen remodel, flooring..."></div>
+      </div>
+      <div><label class="form-label">Project Details</label><textarea class="form-textarea" id="fdetails" rows="3" placeholder="Size, scope, timeline, anything helpful..."></textarea></div>
+      <button class="form-submit" onclick="submitForm()">Submit Request</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div style="font-size: 40px">✓</div>
+      <h3>Request Received</h3>
+      <p>We'll be in touch within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <svg width="28" height="28" viewBox="0 0 200 200"><rect width="200" height="200" rx="28" fill="#1a1640"/><polygon fill="#534AB7" stroke="#7F77DD" stroke-width="1.5" points="36,112 100,80 164,112 100,144"/><polygon fill="#AFA9EC" stroke="#EEEDFE" stroke-width="1.5" points="44,87 100,58 156,87 100,116"/></svg>
+          <span style="font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 2px;">SURFACE SUPPLY CO.</span>
+        </div>
+        <p>Full-service general contractor serving residential and commercial clients.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-col-title">Services</div>
+          <div>Flooring</div><div>Painting</div><div>Countertops</div><div>Kitchen & Bath</div><div>Additions</div><div>New Construction</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div>alex@surfacesupply.company</div>
+          <div>(713) 551-3568</div>
+          <div>Mon–Sat 7am–6pm</div>
+          <div class="footer-badge">Licensed · Bonded · Insured</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Surface Supply Co. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', function() {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('fname').value;
+    const phone = document.getElementById('fphone').value;
+    if (name && phone) {
+      document.getElementById('quoteForm').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    }
+  }
+</script>
+
+</body>
+</html>
